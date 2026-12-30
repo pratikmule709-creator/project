@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeal Events, Narhe (student demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6fc;--card:#fff;--ink:#1f1849;--mut:#5d587e;--line:#dcd8ef;--hero:#2a1f6b;--gold:#f5a400;--rose:#c92c68}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',Mukta,sans-serif;line-height:1.15}
+.w{max-width:860px;margin:auto;padding:0 18px}
+header{background:var(--hero);color:#fff;padding-bottom:34px}
+.toran{height:30px;background:radial-gradient(circle at 12px 8px,#f5a400 8px,transparent 9px) 0 0/24px 30px,radial-gradient(circle at 12px 21px,#ff6a1f 6px,transparent 7px) 0 0/48px 30px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0}
+nav a{color:#fff}
+h1{font-size:clamp(2.2rem,9vw,4rem);margin:18px 0 8px}
+section{padding-top:36px}
+h2{font-size:1.8rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+.go{background:var(--gold);border-color:var(--gold);cursor:pointer;font-weight:600}
+.ev{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.date{font:800 1.7rem/1 'Baloo 2',sans-serif;color:var(--rose);text-align:center}
+.date small{display:block;font-size:.9rem}
+.ev p{color:var(--mut)}
+.ev a{color:var(--rose)}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+input,select{width:100%;min-width:0}
+.chips input{width:auto}
+#done{display:none;margin-top:10px;font-weight:600}
+#done:target{display:block}
+.hero{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin-top:18px}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+figcaption{color:var(--mut)}
+.gal figure:first-child{grid-column:1/-1}
+.gal figure:first-child img{aspect-ratio:16/9}
+footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);color:var(--mut)}
+body:has(#f-Technical:checked) .ev:not(.Technical){display:none}
+body:has(#f-Cultural:checked) .ev:not(.Cultural){display:none}
+body:has(#f-Sports:checked) .ev:not(.Sports){display:none}
+body:has(#f-Workshop:checked) .ev:not(.Workshop){display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="toran"></div>
+<div class="w">
+<nav><a href="#events">Events</a><a href="#register">Register</a><a href="#gallery">Gallery</a></nav>
+<h1>Zeal Events</h1>
+<p>Fests, tech contests, sports and workshops at Zeal College, Narhe, Pune.</p>
+<img class="hero" src="img/campus.jpg" alt="Zeal College campus">
+</div>
+</header>
+<main class="w">
+<section id="events">
+<h2>Upcoming events</h2>
+<div class="chips">
+<label><input type="radio" name="f" id="f-All" checked> All</label>
+<label><input type="radio" name="f" id="f-Technical"> Technical</label>
+<label><input type="radio" name="f" id="f-Cultural"> Cultural</label>
+<label><input type="radio" name="f" id="f-Sports"> Sports</label>
+<label><input type="radio" name="f" id="f-Workshop"> Workshop</label>
+</div>
+<article class="ev Technical"><div class="date">22<small>Jan</small></div><div><h3>Code Sprint</h3><p>Technical, Computer lab</p><a href="#register">Register</a></div></article>
+<article class="ev Sports"><div class="date">5<small>Feb</small></div><div><h3>Annual Sports Meet</h3><p>Sports, College ground</p><a href="#register">Register</a></div></article>
+<article class="ev Workshop"><div class="date">13<small>Feb</small></div><div><h3>AI and Web Workshop</h3><p>Workshop, Seminar hall</p><a href="#register">Register</a></div></article>
+<article class="ev Cultural"><div class="date">26<small>Feb</small></div><div><h3>Cultural Fest</h3><p>Cultural, Main auditorium</p><a href="#register">Register</a></div></article>
+</section>
+<section id="register">
+<h2>Register for an event</h2>
+<form action="#done">
+<input required placeholder="Full name">
+<input required placeholder="Department and year">
+<input type="email" required placeholder="Email">
+<select><option>Code Sprint</option><option>Annual Sports Meet</option><option>AI and Web Workshop</option><option>Cultural Fest</option></select>
+<button class="go">Register</button>
+</form>
+<p id="done">Form filled. This is a demo, so nothing was saved.</p>
+</section>
+<section id="gallery">
+<h2>Gallery</h2>
+<div class="gal">
+<figure><img src="img/building.jpg" alt="College building"><figcaption>Zeal College of Engineering and Research</figcaption></figure>
+<figure><img src="img/udaan.jpg" alt="Udaan fest"><figcaption>Udaan fest</figcaption></figure>
+<figure><img src="img/shivjayanti.jpg" alt="Shiv Jayanti"><figcaption>Shiv Jayanti Utsav</figcaption></figure>
+<figure><img src="img/campus.jpg" alt="Campus"><figcaption>Campus</figcaption></figure>
+</div>
+</section>
+<footer>Student demo project, not an official Zeal College website. Events and dates are samples.</footer>
+</main>
+</body>
+</html>
